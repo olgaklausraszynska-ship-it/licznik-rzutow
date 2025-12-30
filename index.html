@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koszykówka – Licznik rzutów</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0 20px;
+    background: linear-gradient(to right, #f19000, #eb620e);
+    text-align: center;
+}
+
+.logo {
+    max-width: 150px;
+    height: auto;
+    margin: 20px auto;
+}
+
+h1 {
+    color: #fff;
+}
+
+h2 {
+    color: #000;
+    font-size: calc(1.5em - 2px);
+}
+
+.counter {
+    background: #fff;
+    padding: 10px 20px;
+    margin: 10px auto;
+    border-radius: 10px;
+    font-size: 20px;
+    width: fit-content;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 12px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    color: #fff;
+}
+
+.success { background: #4caf50; }
+.missed { background: #f44336; }
+.reset, .lang { background: #000; }
+
+.accuracy {
+    background: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    display: inline-block;
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+.description {
+    max-width: 700px;
+    margin: 20px auto;
+    font-size: 14px;
+}
+
+.quote {
+    font-style: italic;
+    margin: 15px auto;
+    max-width: 700px;
+}
+
+.footer {
+    margin: 20px 0;
+    color: #fff;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<img class="logo" src="https://seeklogo.com/images/N/nba-logo-8F511FB946-seeklogo.com.png" alt="NBA">
+
+<h1 id="title">Koszykówka – zliczanie punktów trafionych rzutów</h1>
+<h2>Licznik rzutów trafionych i nietrafionych koszy online</h2>
+
+<div class="counter"><span id="totalLabel">Wszystkie rzuty:</span> <strong id="total">0</strong></div>
+<div class="counter"><span id="hitLabel">Trafione rzuty:</span> <strong id="hit">0</strong></div>
+
+<div class="buttons">
+    <button class="success" onclick="hitShot()">Dodaj trafiony rzut</button>
+    <button class="missed" onclick="missShot()">Dodaj niecelny rzut</button>
+    <button class="reset" onclick="resetAll()">Reset</button>
+</div>
+
+<div class="accuracy">
+    <span id="accLabel">Twoja skuteczność to:</span>
+    <strong id="accuracy">0%</strong>
+</div>
+
+<br>
+<button class="lang" onclick="switchLang()">English</button>
+
+<h2>Kalkulator skuteczności rzutów w koszykówce</h2>
+
+<p class="description">
+Dzięki tej aplikacji online sprawdzisz swoją skuteczność rzutów do kosza.
+Licznik pozwala zliczyć celne i niecelne rzuty. Idealna do treningu
+indywidualnego i grupowego oraz zabaw koszykarskich.
+</p>
+
+<p class="quote">
+„Nie trafiłem ponad dziewięciu tysięcy rzutów w moim życiu...
+Dlatego właśnie osiągnąłem sukces.”  
+<br>Roland Lazenby, Michael Jordan. Życie
+</p>
+
+<p>
+Aplikację stworzyłem dla mojego wspaniałego Synka Kubusia.
+Kochamy Cię i jesteśmy z Ciebie dumni. Tata i Mama ☺
+</p>
+
+<div class="footer">Akademia Młodych Dzików #64</div>
+
+<script>
+let total = 0;
+let hit = 0;
+let pl = true;
+
+function update() {
+    document.getElementById("total").innerText = total;
+    document.getElementById("hit").innerText = hit;
+    document.getElementById("accuracy").innerText =
+        total === 0 ? "0%" : ((hit / total) * 100).toFixed(1) + "%";
+}
+
+function hitShot() { total++; hit++; update(); }
+function missShot() { total++; update(); }
+function resetAll() { total = 0; hit = 0; update(); }
+
+function switchLang() {
+    pl = !pl;
+    document.getElementById("title").innerText =
+        pl ? "Koszykówka – zliczanie punktów trafionych rzutów" : "Basketball Shot Counter";
+    document.getElementById("totalLabel").innerText = pl ? "Wszystkie rzuty:" : "Total shots:";
+    document.getElementById("hitLabel").innerText = pl ? "Trafione rzuty:" : "Made shots:";
+    document.getElementById("accLabel").innerText = pl ? "Twoja skuteczność to:" : "Your accuracy:";
+}
+</script>
+
+</body>
+</html>
